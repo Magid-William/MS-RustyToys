@@ -56,7 +56,7 @@ Config: `%USERPROFILE%\komorebi.json` and `%USERPROFILE%\.config\whkdrc`. The to
 
 ![Look with file explorer typed and the File Explorer row selected](screenshots/look.png)
 
-Look replaces Command Palette and PowerToys Run. The old Microsoft Command Palette app is uninstalled.
+*Look* replaces Command Palette and PowerToys Run. The old Microsoft Command Palette app is uninstalled.
 
 `Alt+Space` opens Look. Type a name and press `Enter`. `Esc` closes it.
 
@@ -83,9 +83,13 @@ Press `Esc` to cancel an armed action.
 | `Ctrl+E` | Open the folder in the editor |
 | `Ctrl+Shift+;` | Reload the config |
 
-**Command mode.** Press `Ctrl+/` to use `calc`, `pomo`, `todo`, `speed`, `kill`, `shell`, or `sys`.
+**Command mode.** 
 
-Look also keeps clipboard history for text and images. This covers the history part of Advanced Paste.
+| Press | Action |
+| --- | --- |
+| `Ctrl+/` | to use `calc`, `pomo`, `todo`, `speed`, `kill`, `shell`, or `sys` |
+
+*Look* also keeps clipboard history for text and images. This covers the history part of Advanced Paste.
 
 Config: `%USERPROFILE%\.look`. Renamed rows: `%USERPROFILE%\.look\sources\apps.toml`. Hidden old names: `app_exclude_names` in `%USERPROFILE%\.look\config`. Look starts at login.
 
@@ -93,13 +97,15 @@ Config: `%USERPROFILE%\.look`. Renamed rows: `%USERPROFILE%\.look\sources\apps.t
 
 ![Color Picker showing the preview, RGB sliders, HEX value, and Pick button](screenshots/color-picker.png)
 
-Color Picker replaces PowerToys ColorPicker. It opens as a floating window at 700 by 380 and has no global hotkey.
+Color Picker replaces PowerToys ColorPicker. It opens as a floating window at 700 by 380.
 
+- Press `Win+Alt+C` to open Color Picker from anywhere. If it is already open, the same key restores and focuses it instead of opening a second copy. Press it while Color Picker is focused to minimize it.
+- The hotkey comes from a small AutoHotkey v2 script at `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk`.
 - Open Look with `Alt+Space`. Type `color picker` and press `Enter`. The Start Menu works too.
 - Click **Pick**, then click any pixel on screen. The color is copied to the clipboard.
 - Drag the red, green, and blue sliders to adjust it. Copy HEX, RGB, HSL, or HSV from the copy icons. Use the pin button to keep the window on top.
 
-The app lives at `%LOCALAPPDATA%\Programs\ColorPicker\color_picker.exe`. Pixel was the first candidate. Defender removed it as `Behavior:Win32/Persistence.A!ml`, and `Win+Shift+C` was already taken.
+The app lives at `%LOCALAPPDATA%\Programs\ColorPicker\color_picker.exe`. Pixel was the first candidate. Defender removed it as `Behavior:Win32/Persistence.A!ml`, and `Win+Shift+C` was already taken. `Win+Alt+C` was free.
 
 ### Files: [Arke](https://github.com/Koimsurai/Arke)
 
@@ -138,7 +144,7 @@ Rust tools: [`ripgrep`](https://github.com/BurntSushi/ripgrep), [`fd`](https://g
 | Windows stops scrolling sideways | Run `%USERPROFILE%\.config\komorebi\start.ps1` |
 | A komorebi key does nothing | The active keys are `Win+Left`, `Win+Right`, `Win+Shift+Left`, `Win+Shift+Right`, `Alt+Shift+f`, and `Alt+q` |
 | `Alt+Space` does nothing | Open Look from the Start Menu |
-| Color Picker has no hotkey | Intended. Open it from Look or the Start Menu |
+| Color Picker hotkey does nothing | Run the Color Picker Hotkey shortcut in `shell:startup`, or open Color Picker from Look or the Start Menu |
 | The top bar is missing | Intended. The bar is off. |
 
 ## Alternatives

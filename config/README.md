@@ -16,6 +16,7 @@ These are the files behind the setup in [the main guide](../README.md). Copy the
 | `arke/settings.template.json` | `%APPDATA%\Arke\settings.json` |
 | `powershell/Microsoft.PowerShell_profile.ps1` | `%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` |
 | `starship/starship.toml` | `%USERPROFILE%\.config\starship.toml` |
+| `color-picker/ColorPickerHotkey.ahk` | `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk` |
 
 ## Komorebi
 
@@ -74,7 +75,11 @@ Hotkeys in `whkdrc`:
 
 ## Color Picker
 
-Color Picker has no config file. Install `HexCore99/color-picker` `0.6.0`, keep the `color_picker.exe` floating rule in `komorebi.json`, and open it from Look or the Start Menu. It has no global hotkey here. Resize the window to 700 by 380 if you want the same size.
+- Install `HexCore99/color-picker` `0.6.0`. Keep the `color_picker.exe` floating rule in `komorebi.json` and resize the window to 700 by 380.
+- Install AutoHotkey v2. Copy `ColorPickerHotkey.ahk` to `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk`.
+- Add a `shell:startup` shortcut named `Color Picker Hotkey`. Target: `"C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" "C:\Users\YourName\.config\color-picker\ColorPickerHotkey.ahk"`. Start in: `C:\Users\YourName\.config\color-picker`. Replace `YourName` with your Windows user folder.
+- `Win+Alt+C` opens Color Picker. If Color Picker is focused, the key minimizes it. If it is open behind another window, the key restores and focuses the same window. It does not open a second copy.
+- Edit the last line of the script to change the hotkey. `Win+Shift+C` is already taken on this PC.
 
 ## Not included
 
