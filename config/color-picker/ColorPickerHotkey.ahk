@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
-; Win+Alt+C opens Color Picker. Press it again to minimize Color Picker.
+; Win+Alt+C opens Color Picker in picking mode. Press it again to minimize Color Picker.
 ; Change the hotkey on the last line if Win+Alt+C conflicts with another app.
 
 ToggleColorPicker() {
@@ -22,7 +22,7 @@ ToggleColorPicker() {
         return
     }
 
-    Run('"' exePath '"')
+    Run('"' exePath '" --pick')
     if WinWait("ahk_exe color_picker.exe", , 4)
         WinActivate("ahk_exe color_picker.exe")
 }

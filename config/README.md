@@ -75,10 +75,11 @@ Hotkeys in `whkdrc`:
 
 ## Color Picker
 
-- Install `HexCore99/color-picker` `0.6.0`. Keep the `color_picker.exe` floating rule in `komorebi.json` and resize the window to 700 by 380.
+- Install `HexCore99/color-picker` `0.6.0`. Use the fork at `https://github.com/Magid-William/color-picker/tree/pick-mode` for the `--pick` and `-p` flags. Build it with `cargo build --release --locked`.
+- Keep the `color_picker.exe` floating rule in `komorebi.json` and resize the window to 700 by 380.
 - Install AutoHotkey v2. Copy `ColorPickerHotkey.ahk` to `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk`.
 - Add a `shell:startup` shortcut named `Color Picker Hotkey`. Target: `"C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" "C:\Users\YourName\.config\color-picker\ColorPickerHotkey.ahk"`. Start in: `C:\Users\YourName\.config\color-picker`. Replace `YourName` with your Windows user folder.
-- `Win+Alt+C` opens Color Picker. If Color Picker is focused, the key minimizes it. If it is open behind another window, the key restores and focuses the same window. It does not open a second copy.
+- `Win+Alt+C` opens Color Picker with `--pick`, so it starts in picking mode. Click any pixel outside the window to copy the color. If Color Picker is focused, the key minimizes it. If it is open behind another window, the key restores and focuses the same window without opening a second copy. It does not re-arm picking on an existing idle window.
 - Edit the last line of the script to change the hotkey. `Win+Shift+C` is already taken on this PC.
 
 ## Not included

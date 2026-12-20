@@ -99,11 +99,12 @@ Config: `%USERPROFILE%\.look`. Renamed rows: `%USERPROFILE%\.look\sources\apps.t
 
 Color Picker replaces PowerToys ColorPicker. It opens as a floating window at 700 by 380.
 
-- Press `Win+Alt+C` to open Color Picker from anywhere. If it is already open, the same key restores and focuses it instead of opening a second copy. Press it while Color Picker is focused to minimize it.
-- The hotkey comes from a small AutoHotkey v2 script at `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk`.
-- Open Look with `Alt+Space`. Type `color picker` and press `Enter`. The Start Menu works too.
-- Click **Pick**, then click any pixel on screen. The color is copied to the clipboard.
-- Drag the red, green, and blue sliders to adjust it. Copy HEX, RGB, HSL, or HSV from the copy icons. Use the pin button to keep the window on top.
+- Press `Win+Alt+C` to open Color Picker in picking mode from anywhere. Click any pixel outside the window to copy the color. Click **Picking....** to stop picking.
+- If Color Picker is already open, `Win+Alt+C` restores and focuses it instead of opening a second copy. Press it while Color Picker is focused to minimize it.
+- To open it idle, use Look with `Alt+Space`, type `color picker`, and press `Enter`. The Start Menu works too.
+- Drag the red, green, and blue sliders to adjust the color. Copy HEX, RGB, HSL, or HSV from the copy icons. Use the pin button to keep the window on top.
+
+The hotkey comes from `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk` and runs `color_picker.exe --pick`. The `--pick` and `-p` flags come from the fork at `https://github.com/Magid-William/color-picker/tree/pick-mode`.
 
 The app lives at `%LOCALAPPDATA%\Programs\ColorPicker\color_picker.exe`. Pixel was the first candidate. Defender removed it as `Behavior:Win32/Persistence.A!ml`, and `Win+Shift+C` was already taken. `Win+Alt+C` was free.
 
@@ -145,6 +146,7 @@ Rust tools: [`ripgrep`](https://github.com/BurntSushi/ripgrep), [`fd`](https://g
 | A komorebi key does nothing | The active keys are `Win+Left`, `Win+Right`, `Win+Shift+Left`, `Win+Shift+Right`, `Alt+Shift+f`, and `Alt+q` |
 | `Alt+Space` does nothing | Open Look from the Start Menu |
 | Color Picker hotkey does nothing | Run the Color Picker Hotkey shortcut in `shell:startup`, or open Color Picker from Look or the Start Menu |
+| Color Picker opens idle from the hotkey | The original 0.6.0 exe ignores `--pick`. Install the fork build from `https://github.com/Magid-William/color-picker/tree/pick-mode` |
 | The top bar is missing | Intended. The bar is off. |
 
 ## Alternatives
