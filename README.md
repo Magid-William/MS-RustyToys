@@ -93,6 +93,8 @@ Press `Esc` to cancel an armed action.
 
 Config: `%USERPROFILE%\.look`. Renamed rows: `%USERPROFILE%\.look\sources\apps.toml`. Hidden old names: `app_exclude_names` in `%USERPROFILE%\.look\config`. Look starts at login.
 
+Look 0.7.6 has a known Windows crash in its background index refresh, upstream issue [#797](https://github.com/kunkka19xx/look/issues/797). A small AutoHotkey watchdog at `%USERPROFILE%\.config\look-watchdog\LookWatchdog.ahk` restarts Look hidden within about 5 seconds after it exits. It starts at login from `shell:startup`. Create `%USERPROFILE%\.config\look-watchdog\pause` to pause restarts during an upgrade.
+
 ### Color picker: [Color Picker](https://github.com/HexCore99/color-picker)
 
 ![Color Picker showing the preview, RGB sliders, HEX value, and Pick button](screenshots/color-picker.png)
@@ -144,7 +146,7 @@ Rust tools: [`ripgrep`](https://github.com/BurntSushi/ripgrep), [`fd`](https://g
 | --- | --- |
 | Windows stops scrolling sideways | Run `%USERPROFILE%\.config\komorebi\start.ps1` |
 | A komorebi key does nothing | The active keys are `Win+Left`, `Win+Right`, `Win+Shift+Left`, `Win+Shift+Right`, `Alt+Shift+f`, and `Alt+q` |
-| `Alt+Space` does nothing | Open Look from the Start Menu |
+| `Alt+Space` does nothing | Look 0.7.6 crashed from known bug [#797](https://github.com/kunkka19xx/look/issues/797). Wait 5 seconds for Look Watchdog to restart it, then press `Alt+Space`. If it still fails, check the Look Watchdog shortcut in `shell:startup` |
 | Color Picker hotkey does nothing | Run the Color Picker Hotkey shortcut in `shell:startup`, or open Color Picker from Look or the Start Menu |
 | Color Picker opens idle from the hotkey | The original 0.6.0 exe ignores `--pick`. Install the fork build from `https://github.com/Magid-William/color-picker/tree/pick-mode` |
 | The top bar is missing | Intended. The bar is off. |

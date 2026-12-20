@@ -12,6 +12,7 @@ These are the files behind the setup in [the main guide](../README.md). Copy the
 | `look/config` | `%USERPROFILE%\.look\config` |
 | `look/super-actions.toml` | `%USERPROFILE%\.look\super-actions.toml` |
 | `look/sources/apps.toml` | `%USERPROFILE%\.look\sources\apps.toml` |
+| `look-watchdog/LookWatchdog.ahk` | `%USERPROFILE%\.config\look-watchdog\LookWatchdog.ahk` |
 | `alacritty/alacritty.toml` | `%APPDATA%\alacritty\alacritty.toml` |
 | `arke/settings.template.json` | `%APPDATA%\Arke\settings.json` |
 | `powershell/Microsoft.PowerShell_profile.ps1` | `%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` |
@@ -46,6 +47,14 @@ Hotkeys in `whkdrc`:
 - `config` sets `Alt+Space` as the launcher hotkey, starts Look at login, enables super actions, sets clipboard history to 10, and hides the original `Arke`, `Alacritty`, `Terminal`, and `File Explorer` rows.
 - `sources/apps.toml` adds the renamed `File Explorer` and `Terminal` rows. It expects Arke at `%LOCALAPPDATA%\Programs\Arke\arke.exe` and Alacritty at `%LOCALAPPDATA%\Programs\Alacritty\alacritty.exe`. Edit the paths if yours differ.
 - `super-actions.toml` defines the empty-search tile layout with Bluetooth, Wi-Fi, battery, weather, theme, Keep Awake, screensaver, microphone, restart, shutdown, and now playing.
+
+## Look watchdog
+
+- Look `0.7.6` has a known Windows crash in its background index refresh, upstream issue [#797](https://github.com/kunkka19xx/look/issues/797).
+- Install AutoHotkey v2. Copy `LookWatchdog.ahk` to `%USERPROFILE%\.config\look-watchdog\LookWatchdog.ahk`.
+- Add a `shell:startup` shortcut named `Look Watchdog`. Target: `"C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" "C:\Users\YourName\.config\look-watchdog\LookWatchdog.ahk"`. Start in: `C:\Users\YourName\.config\look-watchdog`. Replace `YourName` with your Windows user folder.
+- The script checks every 5 seconds. After Look has been running once, it restarts Look with `--hidden` when the process exits. If Look is still missing 25 seconds after login, it starts Look too.
+- Create a file named `pause` in `%USERPROFILE%\.config\look-watchdog` to suspend restarts during an upgrade. Delete `pause` to resume. Exit `LookWatchdog.ahk` from the AutoHotkey tray to unload it.
 
 ## Alacritty
 
