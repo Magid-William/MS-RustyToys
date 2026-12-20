@@ -1,26 +1,33 @@
 # MS RustyToys
 
-Small native tools that replace [Microsoft PowerToys](https://github.com/microsoft/PowerToys) on Windows 11. PowerToys is uninstalled.
+Small native tools that replace [Microsoft PowerToys](https://github.com/microsoft/PowerToys) on Windows 11.
 
+Ask your Agent to 
+```
 Copy the files from [`config/README.md`](config/README.md) to rebuild this setup.
+```
 
 ## Why
 
-- **Command Palette was slow.** [Look](https://github.com/kunkka19xx/look) replaced it with a native launcher.
 - **PowerToys is one package.** Turning off a module leaves it behind, and removing one module removes the whole suite.
 - **Separate tools stay simple.** Fix or replace one tool without touching the rest.
-- **Rust first.** Daily tools are Rust, with RSCode kept as the editor exception.
+- **Rust first.** tools made by rust are usually run blazingly fast. Although there are gaps see the note below
 
 ## Start here
 
-Four shortcuts cover most of the day.
+`Alt+Space` opens Look, the launcher. Type part of an app, folder, or setting name and press `Enter`. `Esc` closes Look without running anything.
 
 | I want to | Do this |
 | --- | --- |
-| Open any app | `Alt+Space`, type the name, press `Enter` |
-| Open my file manager | `Alt+Space`, type `file explorer`, press `Enter` |
-| Open my terminal | `Alt+Space`, type `terminal`, press `Enter` |
+| Open any app or setting | `Alt+Space`, type its name, press `Enter` |
+| Open the file manager | `Alt+Space`, type `file explorer`, press `Enter` |
+| Open a terminal | `Alt+Space`, type `terminal`, press `Enter` |
 | Pick a color | `Alt+Space`, type `color picker`, press `Enter` |
+| Preview a file in Arke | `Space` |
+| Focus the previous or next window | `Win+Left` or `Win+Right` |
+| Move the focused window | `Win+Shift+Left` or `Win+Shift+Right` |
+| Toggle full focus | `Alt+Shift+f` |
+| Close the focused window | `Alt+q` |
 
 ## Apps
 
