@@ -35,7 +35,7 @@ Copy the files from [`config/README.md`](config/README.md) to rebuild this setup
 
 ![Two windows tiled in komorebi with a 4 px square border and a 10 px gap](screenshots/komorebi.png)
 
-komorebi replaces FancyZones. It puts each window in a 2 column and scrolls sideways. There is one workspace, `I`, with the Scrolling layout and 2 visible columns.
+komorebi replaces FancyZones. It puts each window in a column and scrolls sideways. There is one workspace, `I`, with the Scrolling layout and 2 visible columns.
 
 | I want to | Press |
 | --- | --- |
@@ -58,11 +58,34 @@ Config: `%USERPROFILE%\komorebi.json` and `%USERPROFILE%\.config\whkdrc`. The to
 
 Look replaces Command Palette and PowerToys Run. The old Microsoft Command Palette app is uninstalled.
 
-- `Alt+Space` opens Look. Type a name and press `Enter`.
-- On an empty search, super actions work. `Alt+R` twice restarts the PC. `Alt+D` twice shuts it down. `Alt+K` toggles Keep Awake. `Alt+B`, `Alt+W`, `Alt+M`, and `Alt+T` toggle Bluetooth, Wi-Fi, the microphone, and the theme. `Esc` cancels an armed action.
-- `Ctrl+/` opens command mode: `calc`, `pomo`, `todo`, `speed`, `kill`, `shell`, and `sys`.
-- `Ctrl+K` shows actions for the selected row. `Ctrl+T` opens a terminal at the folder. `Ctrl+E` opens the folder in the editor. `Ctrl+Shift+;` reloads the config.
-- Look keeps clipboard history for text and images. This covers the history part of Advanced Paste.
+`Alt+Space` opens Look. Type a name and press `Enter`. `Esc` closes it.
+
+**Super actions.** Open Look with an empty search, then press:
+
+| Press | Action |
+| --- | --- |
+| `Alt+B` | Toggle Bluetooth |
+| `Alt+W` | Toggle Wi-Fi |
+| `Alt+M` | Toggle the microphone |
+| `Alt+T` | Toggle light and dark theme |
+| `Alt+K` | Toggle Keep Awake |
+| `Alt+R` twice | Restart the PC |
+| `Alt+D` twice | Shut down the PC |
+
+Press `Esc` to cancel an armed action.
+
+**Row actions.**
+
+| Press | Action |
+| --- | --- |
+| `Ctrl+K` | Show actions for the selected row |
+| `Ctrl+T` | Open a terminal at the folder |
+| `Ctrl+E` | Open the folder in the editor |
+| `Ctrl+Shift+;` | Reload the config |
+
+**Command mode.** Press `Ctrl+/` to use `calc`, `pomo`, `todo`, `speed`, `kill`, `shell`, or `sys`.
+
+Look also keeps clipboard history for text and images. This covers the history part of Advanced Paste.
 
 Config: `%USERPROFILE%\.look`. Renamed rows: `%USERPROFILE%\.look\sources\apps.toml`. Hidden old names: `app_exclude_names` in `%USERPROFILE%\.look\config`. Look starts at login.
 
