@@ -99,7 +99,7 @@ Config: `%USERPROFILE%\.look`. Renamed rows: `%USERPROFILE%\.look\sources\apps.t
 
 Color Picker replaces PowerToys ColorPicker. It opens as a floating window at 700 by 380.
 
-- Press `Win+Alt+C` to open Color Picker in picking mode from anywhere. Click a pixel outside the window to copy its color, or hold the mouse button and drag to keep sampling live. Release to keep the final color. Click **Picking....** to stop picking.
+- Press `Win+Alt+C` to open Color Picker in picking mode from anywhere. Click a pixel outside the window to sample its color, or hold the mouse button and drag to keep sampling live. Release to keep the final color. Click **Picking....** to stop picking.
 - If Color Picker is already open, `Win+Alt+C` restores and focuses it instead of opening a second copy. Press it while Color Picker is focused to minimize it.
 - To open it idle, use Look with `Alt+Space`, type `color picker`, and press `Enter`. The Start Menu works too.
 - Drag the red, green, and blue sliders to adjust the color. Copy HEX, RGB, HSL, or HSV from the copy icons. Use the pin button to keep the window on top.

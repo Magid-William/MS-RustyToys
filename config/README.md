@@ -79,7 +79,7 @@ Hotkeys in `whkdrc`:
 - Keep the `color_picker.exe` floating rule in `komorebi.json` and resize the window to 700 by 380.
 - Install AutoHotkey v2. Copy `ColorPickerHotkey.ahk` to `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk`.
 - Add a `shell:startup` shortcut named `Color Picker Hotkey`. Target: `"C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" "C:\Users\YourName\.config\color-picker\ColorPickerHotkey.ahk"`. Start in: `C:\Users\YourName\.config\color-picker`. Replace `YourName` with your Windows user folder.
-- `Win+Alt+C` opens Color Picker with `--pick`, so it starts in picking mode. Click a pixel outside the window to copy its color, or hold the left button and drag to keep sampling live. The preview, sliders, and values update while held, and the final position sets the color on release. If Color Picker is focused, the key minimizes it. If it is open behind another window, the key restores and focuses the same window without opening a second copy. It does not re-arm picking on an existing idle window.
+- `Win+Alt+C` opens Color Picker with `--pick`, so it starts in picking mode. Click a pixel outside the window to sample its color, or hold the left button and drag to keep sampling live. The preview, sliders, and values update while held, and the final position sets the color on release. If Color Picker is focused, the key minimizes it. If it is open behind another window, the key restores and focuses the same window without opening a second copy. It does not re-arm picking on an existing idle window.
 - Edit the last line of the script to change the hotkey. `Win+Shift+C` is already taken on this PC.
 
 ## Not included
