@@ -75,7 +75,7 @@ Hotkeys in `whkdrc`:
 
 ## Color Picker
 
-- Install `HexCore99/color-picker` `0.6.0`. Use the fork at `https://github.com/Magid-William/color-picker/tree/pick-mode` for the `--pick` and `-p` flags. Build it with `cargo build --release --locked`.
+- Install `HexCore99/color-picker` `0.6.0`. Use the fork at `https://github.com/Magid-William/color-picker/tree/pick-mode` for `--pick`, `-p`, and live drag sampling. Build it with `cargo build --release --locked`.
 - Keep the `color_picker.exe` floating rule in `komorebi.json` and resize the window to 700 by 380.
 - Install AutoHotkey v2. Copy `ColorPickerHotkey.ahk` to `%USERPROFILE%\.config\color-picker\ColorPickerHotkey.ahk`.
 - Add a `shell:startup` shortcut named `Color Picker Hotkey`. Target: `"C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" "C:\Users\YourName\.config\color-picker\ColorPickerHotkey.ahk"`. Start in: `C:\Users\YourName\.config\color-picker`. Replace `YourName` with your Windows user folder.
