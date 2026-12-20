@@ -1,0 +1,30 @@
+# Alacritty config (created 2026-12-20)
+
+[terminal]
+# Same flag Windows Terminal uses so the "profiles took ...ms" notice never shows.
+shell = { program = "pwsh.exe", args = ["-NoProfileLoadTime"] }
+
+[window]
+# Hide the title bar and borders.
+decorations = "none"
+opacity = 1.0
+
+[font]
+size = 10.0
+
+[font.normal]
+family = "MesloLGL Nerd Font"
+
+[keyboard]
+bindings = [
+  # New window (Alacritty has no tabs)
+  { key = "N", mods = "Control", action = "SpawnNewInstance" },
+
+  # Font size
+  { key = "=", mods = "Control", action = "IncreaseFontSize" },
+  { key = "-", mods = "Control", action = "DecreaseFontSize" },
+  { key = "0", mods = "Control", action = "ResetFontSize" },
+
+  # Paste (Ctrl+V)
+  { key = "V", mods = "Control", action = "Paste" },
+]

@@ -1,0 +1,84 @@
+# Configs
+
+These are the files behind the setup in [the main guide](../README.md). Copy them to rebuild the same behavior. Back up existing files first.
+
+## File map
+
+| File in this folder | Copy to |
+| --- | --- |
+| `komorebi/komorebi.json` | `%USERPROFILE%\komorebi.json` |
+| `komorebi/start.ps1` | `%USERPROFILE%\.config\komorebi\start.ps1` |
+| `komorebi/whkdrc` | `%USERPROFILE%\.config\whkdrc` |
+| `look/config` | `%USERPROFILE%\.look\config` |
+| `look/super-actions.toml` | `%USERPROFILE%\.look\super-actions.toml` |
+| `look/sources/apps.toml` | `%USERPROFILE%\.look\sources\apps.toml` |
+| `alacritty/alacritty.toml` | `%APPDATA%\alacritty\alacritty.toml` |
+| `arke/settings.template.json` | `%APPDATA%\Arke\settings.json` |
+| `powershell/Microsoft.PowerShell_profile.ps1` | `%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` |
+| `starship/starship.toml` | `%USERPROFILE%\.config\starship.toml` |
+
+## Komorebi
+
+- Install komorebi `0.1.41` and whkd. The default installer path `C:\Program Files\komorebi\bin` is assumed. If yours differs, edit `$komorebic` in `start.ps1`.
+- Run `komorebic fetch-app-specific-configuration` to create `%USERPROFILE%\applications.json`. `komorebi.json` points at that file. If you do not want it, remove `app_specific_configuration_path`.
+- `komorebi.json` sets one workspace named `I`, Scrolling layout, 2 columns, 4 px square borders, 10 px gaps, and centers floating windows. `color_picker.exe` always floats. Chrome picture-in-picture floats too.
+- `start.ps1` starts komorebi with whkd, forces workspace 0 on monitor 0 to Scrolling with 2 columns, then refocuses workspace 0. This works around komorebi falling back when more than one monitor is present.
+- To start at login, create a shortcut in `shell:startup` named `komorebi`:
+  - Target: `powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\YourName\.config\komorebi\start.ps1"`
+  - Start in: `C:\Users\YourName\.config\komorebi`
+  - Replace `YourName` with your Windows user folder.
+
+Hotkeys in `whkdrc`:
+
+| Press | Action |
+| --- | --- |
+| `Win+Left` | Focus the previous window |
+| `Win+Right` | Focus the next window |
+| `Win+Shift+Left` | Move the window left |
+| `Win+Shift+Right` | Move the window right |
+| `Alt+Shift+f` | Toggle full focus |
+| `Alt+q` | Close the focused window |
+
+## Look
+
+- Install Look `0.7.6`, then copy the three files into `%USERPROFILE%\.look`.
+- `config` sets `Alt+Space` as the launcher hotkey, starts Look at login, enables super actions, sets clipboard history to 10, and hides the original `Arke`, `Alacritty`, `Terminal`, and `File Explorer` rows.
+- `sources/apps.toml` adds the renamed `File Explorer` and `Terminal` rows. It expects Arke at `%LOCALAPPDATA%\Programs\Arke\arke.exe` and Alacritty at `%LOCALAPPDATA%\Programs\Alacritty\alacritty.exe`. Edit the paths if yours differ.
+- `super-actions.toml` defines the empty-search tile layout with Bluetooth, Wi-Fi, battery, weather, theme, Keep Awake, screensaver, microphone, restart, shutdown, and now playing.
+
+## Alacritty
+
+- Copy `alacritty.toml` to `%APPDATA%\alacritty\alacritty.toml`.
+- Install the `MesloLGL Nerd Font` font. `Meslo-NF` from the Scoop `nerd-fonts` bucket provides it.
+- The config runs `pwsh.exe -NoProfileLoadTime`, hides window decorations, uses font size 10, sets `Ctrl+N` to a new window, `Ctrl+=`, `Ctrl+-`, and `Ctrl+0` for font size, and `Ctrl+V` to paste.
+
+## Arke
+
+- Install Arke `0.14.1`, then close Arke.
+- Copy `settings.template.json` to `%APPDATA%\Arke\settings.json` and replace `YourName` with your Windows user folder name.
+- The template keeps the layout preferences: vertical tabs, one tab per folder, single window, details view, large icons, hidden dotfiles, folder sizes, Mica, accent `#8e4ec6`, Arke autostart, `open_folders_in_arke`, and `win_e_opens_arke`.
+- Recent folders, search history, saved windows, and personal favorites were removed from the template.
+- The current setup starts Arke at login with `arke.exe --background` from a `shell:startup` shortcut. Create one if you want the same fast launch.
+
+## PowerShell profile
+
+- Copy `Microsoft.PowerShell_profile.ps1` to `%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`.
+- It is the Chris Titus Tech profile plus `starship` and `zoxide` init.
+- Install `starship` and `zoxide` first. `starship` and `zoxide` must be on `PATH`.
+- Terminal-Icons is optional. It loads only when you run `Use-Icons`.
+
+## Starship
+
+- Copy `starship.toml` to `%USERPROFILE%\.config\starship.toml`.
+- It sets `add_newline = false` and `format = "$directory $character"`. The prompt is one line: `~ ❯`.
+
+## Color Picker
+
+Color Picker has no config file. Install `HexCore99/color-picker` `0.6.0`, keep the `color_picker.exe` floating rule in `komorebi.json`, and open it from Look or the Start Menu. It has no global hotkey here. Resize the window to 700 by 380 if you want the same size.
+
+## Not included
+
+- Backup files from this PC.
+- Arke search history, recent folders, folder views, and menu edits.
+- This PC's `applications.json`. Fetch the current upstream copy instead.
+- RSCode settings.

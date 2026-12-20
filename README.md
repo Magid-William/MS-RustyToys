@@ -1,0 +1,183 @@
+# MS RustyToys
+
+Small native tools that replace [Microsoft PowerToys](https://github.com/microsoft/PowerToys) on Windows 11. PowerToys is uninstalled.
+
+Copy the files from [`config/README.md`](config/README.md) to rebuild this setup.
+
+## Why
+
+- **Command Palette was slow.** [Look](https://github.com/kunkka19xx/look) replaced it with a native launcher.
+- **PowerToys is one package.** Turning off a module leaves it behind, and removing one module removes the whole suite.
+- **Separate tools stay simple.** Fix or replace one tool without touching the rest.
+- **Rust first.** Daily tools are Rust, with RSCode kept as the editor exception.
+
+## Start here
+
+Four shortcuts cover most of the day.
+
+| I want to | Do this |
+| --- | --- |
+| Open any app | `Alt+Space`, type the name, press `Enter` |
+| Open my file manager | `Alt+Space`, type `file explorer`, press `Enter` |
+| Open my terminal | `Alt+Space`, type `terminal`, press `Enter` |
+| Pick a color | `Alt+Space`, type `color picker`, press `Enter` |
+
+## Apps
+
+### Window manager: [komorebi](https://github.com/LGUG2Z/komorebi)
+
+![Two windows tiled in komorebi with a 4 px square border and a 10 px gap](screenshots/komorebi.png)
+
+komorebi replaces FancyZones. It puts each window in a 2 column and scrolls sideways. There is one workspace, `I`, with the Scrolling layout and 2 visible columns.
+
+| I want to | Press |
+| --- | --- |
+| Focus the previous window | `Win+Left` |
+| Focus the next window | `Win+Right` |
+| Move the focused window left | `Win+Shift+Left` |
+| Move the focused window right | `Win+Shift+Right` |
+| Toggle full focus | `Alt+Shift+f` |
+| Close the focused window | `Alt+q` |
+
+komorebi starts at login through `%USERPROFILE%\.config\komorebi\start.ps1`. The script starts komorebi and [whkd](https://github.com/LGUG2Z/whkd), then sets Scrolling with 2 columns on workspace `I`. It repeats this at login because komorebi blocks Scrolling from static config when it detects more than one monitor.
+
+Borders are 4 px with square corners. Gaps are 10 px. Keep transparency off while using Scrolling. The komorebi license covers personal use only.
+
+Config: `%USERPROFILE%\komorebi.json` and `%USERPROFILE%\.config\whkdrc`. The top bar is off.
+
+### App launcher: [Look](https://github.com/kunkka19xx/look)
+
+![Look with file explorer typed and the File Explorer row selected](screenshots/look.png)
+
+Look replaces Command Palette and PowerToys Run. The old Microsoft Command Palette app is uninstalled.
+
+- `Alt+Space` opens Look. Type a name and press `Enter`.
+- On an empty search, super actions work. `Alt+R` twice restarts the PC. `Alt+D` twice shuts it down. `Alt+K` toggles Keep Awake. `Alt+B`, `Alt+W`, `Alt+M`, and `Alt+T` toggle Bluetooth, Wi-Fi, the microphone, and the theme. `Esc` cancels an armed action.
+- `Ctrl+/` opens command mode: `calc`, `pomo`, `todo`, `speed`, `kill`, `shell`, and `sys`.
+- `Ctrl+K` shows actions for the selected row. `Ctrl+T` opens a terminal at the folder. `Ctrl+E` opens the folder in the editor. `Ctrl+Shift+;` reloads the config.
+- Look keeps clipboard history for text and images. This covers the history part of Advanced Paste.
+
+Config: `%USERPROFILE%\.look`. Renamed rows: `%USERPROFILE%\.look\sources\apps.toml`. Hidden old names: `app_exclude_names` in `%USERPROFILE%\.look\config`. Look starts at login.
+
+### Color picker: [Color Picker](https://github.com/HexCore99/color-picker)
+
+![Color Picker showing the preview, RGB sliders, HEX value, and Pick button](screenshots/color-picker.png)
+
+Color Picker replaces PowerToys ColorPicker. It opens as a floating window at 700 by 380 and has no global hotkey.
+
+- Open Look with `Alt+Space`. Type `color picker` and press `Enter`. The Start Menu works too.
+- Click **Pick**, then click any pixel on screen. The color is copied to the clipboard.
+- Drag the red, green, and blue sliders to adjust it. Copy HEX, RGB, HSL, or HSV from the copy icons. Use the pin button to keep the window on top.
+
+The app lives at `%LOCALAPPDATA%\Programs\ColorPicker\color_picker.exe`. Pixel was the first candidate. Defender removed it as `Behavior:Win32/Persistence.A!ml`, and `Win+Shift+C` was already taken.
+
+### Files: [Arke](https://github.com/Koimsurai/Arke)
+
+![Arke file manager open on the user home folder](screenshots/arke.png)
+
+Arke is the file manager. Look calls it **File Explorer**. It starts at login in background mode, so a window opens fast.
+
+- `Space` opens Quick Look for images, PDF, Office, Markdown, code, archives, audio, and video. This replaces PowerToys Peek.
+- Batch rename replaces PowerRename.
+- The preview pane covers file previews inside Arke. It does not add previews to Windows File Explorer.
+
+### Terminal: [Alacritty](https://github.com/alacritty/alacritty)
+
+![Alacritty terminal showing the starship prompt and macchina output](screenshots/alacritty.png)
+
+Alacritty is the terminal. Look calls it **Terminal**. It lives at `%LOCALAPPDATA%\Programs\Alacritty\alacritty.exe`.
+
+### Editor: [RSCode](https://github.com/rokartur/rscode)
+
+![RSCode showing the MS RustyToys README preview](screenshots/rscode.png)
+
+RSCode is the editor and the winner for daily use. It lives at `%LOCALAPPDATA%\Programs\RSCode`. Run `rscode .` to open a folder. [Zed](https://github.com/zed-industries/zed) is the alternative native editor.
+
+### Command line
+
+![yazi file manager running in Alacritty](screenshots/command-line.png)
+
+Rust tools: [`ripgrep`](https://github.com/BurntSushi/ripgrep), [`fd`](https://github.com/sharkdp/fd), [`bat`](https://github.com/sharkdp/bat), [`eza`](https://github.com/eza-community/eza), [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`bottom`](https://github.com/ClementTsang/bottom), [`starship`](https://github.com/starship/starship), [`atuin`](https://github.com/atuinsh/atuin), [`yazi`](https://github.com/sxyazi/yazi), [`zellij`](https://github.com/zellij-org/zellij), [`delta`](https://github.com/dandavison/delta), [`television`](https://github.com/alexpasmantier/television), [`gitui`](https://github.com/gitui-org/gitui), and [`macchina`](https://github.com/Macchina-CLI/macchina).
+
+`starship` drives the one-line PowerShell prompt. Run `gitui` inside a repository for Git. Run `macchina` for a system summary. `atuin` is installed but not active. `yazi`, `zellij`, `delta`, `tv`, `gitui`, and `macchina` work now.
+
+## If something stops working
+
+| Problem | Fix |
+| --- | --- |
+| Windows stops scrolling sideways | Run `%USERPROFILE%\.config\komorebi\start.ps1` |
+| A komorebi key does nothing | The active keys are `Win+Left`, `Win+Right`, `Win+Shift+Left`, `Win+Shift+Right`, `Alt+Shift+f`, and `Alt+q` |
+| `Alt+Space` does nothing | Open Look from the Start Menu |
+| Color Picker has no hotkey | Intended. Open it from Look or the Start Menu |
+| The top bar is missing | Intended. The bar is off. |
+
+## Alternatives
+
+Rust apps found online for PowerToys gaps. None are installed or tested yet. Some cover only part of a utility and are marked `partial`.
+
+### Windows and layout
+
+- **Always on Top:** [`Pin-It`](https://github.com/Razee4315/Pin-It). Pure Rust, global hotkey, opacity slider, and re-pins after reboot.
+- **Window Hopper:** [`sigoden/window-switcher`](https://github.com/sigoden/window-switcher). Switches between windows of the same app with `Alt` plus backtick. Rust Alt+Tab replacements also exist.
+
+### Files and folders
+
+- **File Explorer Add-ons:** `partial`. [`win-svg-thumbs-rust`](https://github.com/ThioJoe/win-svg-thumbs-rust) adds SVG thumbnails and [`ai-psd-thumbnails`](https://github.com/teexiii/ai-psd-thumbnails) adds PSD, SVG, and PDF previews. No single suite covers every file type. Arke previews files inside Arke.
+- **File Locksmith:** [`locksmith`](https://github.com/wangfu91/locksmith), [`filelocksmith-rs`](https://github.com/velopack/filelocksmith-rs), [`wholock`](https://github.com/Hellager/wholock-rs), and [`OFLH`](https://github.com/karimz1/open-file-lock-handle). CLI or library only, no Explorer context menu.
+- **Image Resizer:** [`resize-rs`](https://github.com/EricSpeidel/resize-rs) for a batch GUI and [`imgshrink`](https://github.com/mariustz/imgshrink) for a CLI. No Explorer right-click entry.
+
+### Keyboard and text input
+
+- **Keyboard Manager:** [`kanata`](https://github.com/jtroo/kanata), [`keydo`](https://github.com/argenkiwi/keydo), and [`keymapper-rs`](https://github.com/mamrhein/keymapper.rs). Keyboard remapping, layers, and macros. Kanata is the mature pick.
+
+### Mouse and cursor
+
+- **Mouse Utilities:** `partial`. Scattered Rust cursor highlighters, click visualizers, and pointer spotlight tools exist. No single app covers all 8 features.
+- **Mouse Without Borders:** [`lan-mouse`](https://github.com/feschber/lan-mouse). Software KVM over LAN with encryption. Mainly keyboard and mouse sharing.
+
+### Screen tools
+
+- **Text Extractor:** [`PinSight`](https://github.com/yiqiui/PinSight), [`screenit`](https://github.com/Busbar2297/screenit), [`OpenCircle`](https://github.com/AmerAlreyahi/OpenCircle), [`snapflare`](https://github.com/winters27/snapflare), and [`mark-shot`](https://github.com/jswysnemc/mark-shot). Screenshot tools with OCR built in Rust. Some use Windows OCR. OpenCircle and screenit claim Arabic support. [`ocrs`](https://github.com/robertknight/ocrs) CLI is Latin-only.
+- **Screen Ruler:** [`Genymobile/screen-ruler`](https://github.com/Genymobile/screen-ruler) Rust rewrite, currently a preview, and [`Vernier`](https://github.com/jondkinney/vernier).
+- **ZoomIt:** `partial`. No single clone. [`penlight`](https://github.com/Ramonvdo/penlight) handles live annotation, cursor halo, spotlight, and zoom. [`screenit`](https://github.com/Busbar2297/screenit) and [`Vuoom`](https://github.com/Razee4315/Vuoom) record. [`screen-mark`](https://github.com/Real-Fruit-Snacks/screen-mark) and [`snapflare`](https://github.com/winters27/snapflare) annotate captures.
+
+### Clipboard
+
+- **Advanced Paste:** `partial`. Look already keeps clipboard history. Rust clipboard managers with transforms: [`Clipdeck`](https://github.com/HenkDz/clipdeck), [`clipmonger`](https://github.com/martinambrus/clipmonger), [`RustClip`](https://rustclip.com/), and [`clipvault`](https://github.com/Londopy/clipvault). Format transforms exist, AI formatting is thin.
+
+### System and power
+
+- **Awake:** Look has a Keep Awake tile on `Alt+K`, untested. Standalone Rust apps: [`keepawake-rs`](https://github.com/segevfiner/keepawake-rs), [`keepawake`](https://github.com/cesarferreira/keepawake), [`stay-awake-rs`](https://github.com/curtisalexander/stay-awake-rs), and [`rust-never-sleep`](https://github.com/jabibamman/rust-never-sleep).
+- **Power Display:** [`tarsier`](https://github.com/HenryZhang-ZHY/tarsier), [`LumenDeck`](https://github.com/snowyukitty/LumenDeck), [`brightnessctl-rs`](https://github.com/ujjukumar/brightnessctl-rs), and [`MonitorBrightnessControl`](https://github.com/kingchenc/MonitorBrightnessControl). DDC/CI brightness, contrast, input, and color. [`MonitorPilot`](https://automatalabs.ca/products/monitorpilot/) has the full paid feature set.
+- **Light Switch:** [`Windows_AutoTheme`](https://github.com/tuyangJs/Windows_AutoTheme) and [`win-theme-toggle`](https://github.com/maboloshi/win-theme-toggle). Light and dark scheduling or manual toggle.
+- **Environment Variables:** [`Envarly`](https://github.com/iray-tno/envarly) and [`Env Manager`](https://codeberg.org/Xxx91n/env-manager). Rust/Tauri editors with PATH checks, profiles, and snapshots.
+- **Hosts File Editor:** `partial`. [`Hostly`](https://github.com/zengyufei/Hostly) switches hosts profiles from a GUI or CLI. No full table editor like the C# [Hosts File Editor](https://github.com/scottlerch/HostsFileEditor) found.
+
+## Gaps
+
+No Rust replacement found, even partial. Partial options above are marked `partial`.
+
+### Windows and layout
+
+- **Crop and Lock:** static screenshot pins exist, but no live cropped or reparented window mirror.
+- **Grab and Move:** no Rust modifier-drag-anywhere tool. Komorebi moves windows by hotkey only.
+- **Workspaces:** no free Rust app that launches a saved app set into exact positions. [`MonitorPilot`](https://automatalabs.ca/products/monitorpilot/) has paid workspaces but is not a general replacement.
+
+### Files and folders
+
+- **New+:** no Rust Explorer template tool.
+
+### Keyboard and text input
+
+- **Quick Accent:** no Rust hold-key accented-character picker.
+
+### Screen tools
+
+- **Shortcut Guide:** no Rust Win-hold shortcut overlay.
+
+### System and power
+
+- **Registry Preview:** no Rust `.reg` tree viewer or editor.
+
+> [!TIP]
+> Open an issue on this repository to tell me about any Rust app that covers a gap or improves an alternative.

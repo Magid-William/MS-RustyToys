@@ -1,0 +1,16 @@
+# Rename apps inside Look: display/launch these rows instead of the indexed entries.
+# Originals are hidden via app_exclude_names in ~/.look/config.
+
+[file-explorer]
+name = "File Explorer"
+icon = "📁"
+bias = 10
+aliases = ["files", "explorer", "folder", "arke"]
+do = ['start "" "%LOCALAPPDATA%\Programs\Arke\arke.exe"']
+
+[terminal]
+name = "Terminal"
+icon = "💻"
+bias = 10
+aliases = ["term", "shell", "console", "alacritty"]
+do = ['start "" "%LOCALAPPDATA%\Programs\Alacritty\alacritty.exe"']

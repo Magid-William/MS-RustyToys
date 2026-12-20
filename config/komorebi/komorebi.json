@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
+  "app_specific_configuration_path": "$Env:USERPROFILE/applications.json",
+  "floating_applications": [
+    [
+      {
+        "kind": "Exe",
+        "id": "chrome.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Title",
+        "id": "Picture in picture",
+        "matching_strategy": "Equals"
+      }
+    ],
+    {
+      "id": "color_picker.exe",
+      "matching_strategy": "Equals",
+      "kind": "Exe"
+    }
+  ],
+  "manage_rules": [
+    [
+      {
+        "kind": "Exe",
+        "id": "chrome.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Title",
+        "id": "Picture in picture",
+        "matching_strategy": "Equals"
+      }
+    ]
+  ],
+  "window_hiding_behaviour": "Cloak",
+  "cross_monitor_move_behaviour": "Insert",
+  "default_workspace_padding": 10,
+  "default_container_padding": 10,
+  "border": true,
+  "border_width": 4,
+  "border_offset": -1,
+  "border_style": "Square",
+  "theme": {
+    "palette": "Base16",
+    "name": "Ashes",
+    "unfocused_border": "Base03",
+    "bar_accent": "Base0D"
+  },
+  "monitors": [
+    {
+      "workspaces": [
+        {
+          "name": "I",
+          "layout": "Scrolling"
+        }
+      ]
+    }
+  ],
+  "layout_defaults": {
+    "Scrolling": {
+      "layout_options": {
+        "scrolling": {
+          "columns": 2
+        }
+      }
+    }
+  },
+  "float_rule_placement": "Center"
+}

@@ -1,0 +1,19 @@
+.shell powershell
+
+# Focus or scroll to the previous window
+lwin + left             : komorebic cycle-focus previous
+
+# Focus or scroll to the next window
+lwin + right            : komorebic cycle-focus next
+
+# Move the focused window left
+lwin + shift + left     : komorebic move left
+
+# Move the focused window right
+lwin + shift + right    : komorebic move right
+
+# Toggle full focus
+alt + shift + f         : komorebic toggle-monocle
+
+# Close the focused window
+alt + q                 : komorebic close

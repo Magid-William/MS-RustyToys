@@ -1,0 +1,76 @@
+launch_at_login=true
+
+# Added by look update
+# Backend indexing (file_scan_depth: 1-12, file_scan_limit: 500-50000)
+app_scan_roots=C:/ProgramData/Microsoft/Windows/Start Menu/Programs,~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs
+app_scan_depth=3
+app_exclude_paths=
+app_exclude_names=Arke,Alacritty,Terminal,File Explorer
+file_scan_roots=Desktop,Documents,Downloads,Pictures,Videos
+file_scan_extra_roots=
+file_scan_depth=4
+file_scan_limit=8000
+file_exclude_paths=
+ignored_patterns_sample=
+lazy_indexing_enabled=true
+
+# Super actions: empty-state launchpad of quick toggles / actions. Hidden by
+# default; set true to show it (Settings > Appearance).
+super_actions_enabled=true
+
+# Localized app and System Settings names. macOS 15.4+ only. Slows the first
+# index pass (~3ms -> ~35ms on a 134-app machine) and caches bundle metadata
+# for the process lifetime.
+localized_app_names=false
+skip_dir_names=node_modules,target,build,dist,library,applications,old firefox data,deriveddata,pods,vendor,out,coverage,tmp,cache,venv
+
+# Clipboard history size (10-100). Out-of-range values fall back to 10.
+clipboard_history_limit=10
+
+# Unfinished tasks a day in /todo accepts (1-20). Completing one frees a slot.
+# Out-of-range values fall back to 3.
+todo_task_limit=3
+
+# How long the main query survives while Look is hidden, in seconds. 0 clears
+# it on every hide; a negative value keeps it indefinitely.
+query_retention_seconds=5
+
+# Target languages for the t" translation panel, comma-separated BCP-47 codes,
+# shown in this order, at most 3. Unknown or duplicate codes are dropped and
+# extras past the third; an empty list falls back to vi,en,ja.
+translate_languages=vi,en,ja
+
+# The hint line along the bottom and the author link. false hides both.
+hints_enabled=true
+
+# Search bar placeholder. Empty shows none.
+search_placeholder=Type whatever you want
+
+# Search engine for Cmd+Enter / Ctrl+Enter and web suggestion rows: google,
+# duckduckgo, bing, or an http(s) URL with %s. Anything else is
+# marked red in Settings and searches use google.
+web_search_engine=google
+
+# Global shortcut that shows and hides Look: modifiers (win, ctrl, alt, shift) plus one key
+# (a letter, digit, space, enter, tab, esc, f1-f20, or a symbol like `), or none
+# to bind `lookapp --toggle` elsewhere. Examples: ctrl+space, alt+shift+space, f13.
+launcher_hotkey=alt+space
+
+# Preferred tools, by name (nvim, zed, ghostty, nautilus), not a command.
+# Empty changes nothing. Editing uses text_editor on a file and code_editor on
+# a folder; one of the two covers both. Used by the row's action menu and by
+# Cmd+E / Cmd+T (Ctrl elsewhere).
+text_editor=
+code_editor=
+terminal=
+file_manager=
+
+# Search aliases (apps + System Settings). Format: alias_<keyword>=Term1|Term2|Term3
+# The defaults below cover both macOS and Windows app catalogs; entries that don't
+# exist on the current host simply won't match, so cross-platform lists are harmless.
+alias_note=Notion|Obsidian|Notes|Apple Notes|Bear|Logseq|OneNote|Microsoft OneNote|Sticky Notes|Joplin
+alias_code=Visual Studio Code|VSCode|Cursor|Windsurf|IntelliJ IDEA|PyCharm|WebStorm|Neovim|Xcode|Zed|Visual Studio|Notepad++|Sublime Text
+alias_term=Terminal|iTerm|iTerm2|Ghostty|WezTerm|Alacritty|Kitty|Warp|Windows Terminal|PowerShell|Command Prompt|wsl
+alias_chat=Slack|Discord|Telegram|Messages|Microsoft Teams|Teams|WhatsApp|Signal|Zoom
+alias_music=Spotify|Apple Music|Music|YouTube Music|VLC|Windows Media Player|foobar2000
+alias_brow=Safari|Arc|Google Chrome|Chrome|Firefox|Brave|Microsoft Edge|Edge|Brave Browser|Vivaldi|Opera
